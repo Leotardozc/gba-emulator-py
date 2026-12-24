@@ -109,7 +109,7 @@ class Flash:
                     self.storage[i] = 0xFF
                 self.flash_state = FlashState.READY
             elif (address & ~0xF000) == 0 and value == FlashCommand.ERASE_SECTOR:
-                sector_start = address & 0xF000 + self.bank * MemoryRegion.FLASH_64_SIZE
+                sector_start = (address & 0xF000) + self.bank * MemoryRegion.FLASH_64_SIZE
                 for i in range(sector_start, sector_start + 0x1000):
                     self.storage[i] = 0xFF
                 self.flash_state = FlashState.READY
